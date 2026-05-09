@@ -3,7 +3,40 @@
   "miniprogramRoot": "miniprogram/",
   "cloudfunctionRoot": "cloudfunctions/",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "page"
+      },
+      {
+        "type": "folder",
+        "value": "packageAPI"
+      },
+      {
+        "type": "folder",
+        "value": "packageCloud"
+      },
+      {
+        "type": "folder",
+        "value": "packageComponent"
+      },
+      {
+        "type": "folder",
+        "value": "packageExtend"
+      },
+      {
+        "type": "folder",
+        "value": "node_modules"
+      },
+      {
+        "type": "folder",
+        "value": "miniprogram_npm"
+      },
+      {
+        "type": "folder",
+        "value": "image"
+      }
+    ],
     "include": []
   },
   "setting": {

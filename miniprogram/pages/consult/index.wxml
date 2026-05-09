@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="hero consult-hero">
+    <view class="hero-kicker">政策知识库 · 标准答案优先</view>
+    <view class="hero-title">智能咨询</view>
+    <view class="hero-desc">输入关键词，检索证明办理、党团事务、奖助政策与学业相关说明。</view>
+  </view>
+
+  <view class="search-card card card-pad">
+    <input class="input-box" value="{{keyword}}" placeholder="例如：在读证明、思想汇报、奖学金" bindinput="onInput" confirm-type="search" bindconfirm="search" />
+    <button class="primary-btn search-btn" bindtap="search">搜索政策</button>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">常见问题</view>
+      <view class="section-more">点击快速咨询</view>
+    </view>
+    <view class="hot-list">
+      <view wx:for="{{hotQuestions}}" wx:key="*this" class="hot-item" bindtap="useQuestion" data-question="{{item}}">{{item}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeResult}}" class="section">
+    <view class="section-title">咨询结果</view>
+    <view class="answer-card card card-pad">
+      <view class="answer-category tag">{{activeResult.category}}</view>
+      <view class="answer-question">{{activeResult.question}}</view>
+      <view class="answer-text">{{activeResult.answer}}</view>
+      <view class="answer-source">依据：{{activeResult.source}}</view>
+      <view class="attachment-list" wx:if="{{activeResult.attachments.length}}">
+        <view wx:for="{{activeResult.attachments}}" wx:key="*this" class="attachment">{{item}}</view>
+      </view>
+      <button class="ghost-btn" bindtap="copyAnswer">复制答案</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">匹配条目</view>
+    <view wx:if="{{results.length}}">
+      <view wx:for="{{results}}" wx:key="id" class="result-card card card-pad" bindtap="showDetail" data-id="{{item.id}}">
+        <view class="result-top">
+          <text class="tag">{{item.category}}</text>
+          <text class="subtle">{{item.source}}</text>
+        </view>
+        <view class="result-question">{{item.question}}</view>
+        <view class="muted result-answer">{{item.answer}}</view>
+      </view>
+    </view>
+    <view wx:else class="card empty">未找到准确答案，请更换关键词或联系学院管理员。</view>
+  </view>
+</view>

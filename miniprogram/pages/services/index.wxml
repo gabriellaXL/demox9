@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="hero service-hero">
+    <view class="hero-kicker">证明生成 · 审批流 · 官方引导</view>
+    <view class="hero-title">电子服务</view>
+    <view class="hero-desc">自动读取学生基础信息，支持学院在线审批事项和学校官方办理入口说明。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">可办理事项</view>
+    <view wx:for="{{serviceItems}}" wx:key="id" class="service-card card card-pad {{item.activeClass}}" bindtap="selectService" data-id="{{item.id}}">
+      <view class="service-head">
+        <view class="service-title">{{item.title}}</view>
+        <text class="tag {{item.typeClass}}">{{item.type}}</text>
+      </view>
+      <view class="muted service-desc">{{item.description}}</view>
+      <view class="service-time">办理时限：{{item.processingTime}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{selectedService}}" class="section card card-pad form-card">
+    <view class="section-title">申请信息</view>
+    <view class="profile-box">
+      <view class="profile-row"><text>姓名</text><text>{{student.name}}</text></view>
+      <view class="profile-row"><text>学号</text><text>{{student.studentNo}}</text></view>
+      <view class="profile-row"><text>专业年级</text><text>{{student.grade}} {{student.major}}</text></view>
+    </view>
+    <view class="materials-title">所需材料</view>
+    <view class="materials">
+      <text wx:for="{{selectedService.materials}}" wx:key="*this" class="material">{{item}}</text>
+    </view>
+    <view class="button-row">
+      <button class="ghost-btn half-btn" bindtap="previewCertificate">预览证明</button>
+      <button class="primary-btn half-btn" bindtap="submitApplication">提交申请</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">申请记录</view>
+      <view class="section-more">状态追踪</view>
+    </view>
+    <view wx:for="{{applications}}" wx:key="id" class="application card card-pad">
+      <view class="application-head">
+        <view class="application-title">{{item.title}}</view>
+        <text class="tag {{item.statusClass}}">{{item.status}}</text>
+      </view>
+      <view class="application-meta">{{item.submitTime}} · {{item.currentStep}}</view>
+      <view class="muted application-comment">{{item.comment}}</view>
+    </view>
+  </view>
+</view>

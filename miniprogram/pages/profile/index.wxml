@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="hero profile-hero">
+    <view class="hero-kicker">微信身份识别 · 学生画像</view>
+    <view class="hero-title">{{student.name}}</view>
+    <view class="hero-desc">{{student.studentNo}} · {{student.grade}} · {{student.major}}</view>
+  </view>
+
+  <view class="section card card-pad">
+    <view class="section-title">学生标签</view>
+    <view class="tag-list">
+      <text wx:for="{{student.tags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="profile-grid">
+    <view class="profile-action card card-pad" bindtap="goServices">
+      <view class="profile-number">{{applications.length}}</view>
+      <view class="muted">申请记录</view>
+    </view>
+    <view class="profile-action card card-pad" bindtap="goAcademics">
+      <view class="profile-number">学业</view>
+      <view class="muted">培养方案</view>
+    </view>
+  </view>
+
+  <view class="section card card-pad">
+    <view class="section-title">我的待办</view>
+    <view wx:for="{{reminders}}" wx:key="id" class="profile-row">
+      <view>{{item.title}}</view>
+      <text class="subtle">{{item.due}}</text>
+    </view>
+  </view>
+
+  <view class="section card card-pad">
+    <view class="section-title">账户与帮助</view>
+    <view wx:for="{{settings}}" wx:key="*this" class="setting-row" bindtap="contactAdmin" data-title="{{item}}">
+      <text>{{item}}</text>
+      <text class="setting-arrow">›</text>
+    </view>
+  </view>
+</view>

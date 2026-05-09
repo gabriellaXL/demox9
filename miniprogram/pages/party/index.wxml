@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="hero party-hero">
+    <view class="hero-kicker">党团全过程追踪</view>
+    <view class="hero-title">{{student.politicalStatus}}</view>
+    <view class="hero-desc">当前阶段：{{currentNode.title}}。已完成 {{completedCount}} / {{processNodes.length}} 个节点。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">关键提醒</view>
+      <view class="section-more">规则提醒</view>
+    </view>
+    <view wx:for="{{reminders}}" wx:key="id" class="reminder card card-pad">
+      <view class="reminder-title">{{item.title}}</view>
+      <view class="subtle">{{item.due}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">流程节点</view>
+      <view class="section-more">时间线</view>
+    </view>
+    <view class="timeline card card-pad">
+      <view wx:for="{{processNodes}}" wx:key="id" class="node node-{{item.status}}">
+        <view class="node-line"></view>
+        <view class="node-marker"></view>
+        <view class="node-body">
+          <view class="node-top">
+            <view class="node-title">{{item.title}}</view>
+            <view class="node-status {{item.statusClass}} tag">{{item.statusText}}</view>
+          </view>
+          <view class="node-time">{{item.time}}</view>
+          <view class="node-desc">{{item.description}}</view>
+          <view class="materials">
+            <text wx:for="{{item.materials}}" wx:key="*this" class="material">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section card card-pad">
+    <view class="section-title">当前待办</view>
+    <view class="current-desc">请在规定时间前提交本季度思想汇报，系统会保留提交记录并同步给培养联系人。</view>
+    <button class="primary-btn" bindtap="submitReport">提交思想汇报</button>
+  </view>
+</view>

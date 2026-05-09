@@ -1,0 +1,99 @@
+.service-hero {
+  background: linear-gradient(135deg, #581c87, #7c3aed);
+}
+
+.service-card {
+  margin-top: 18rpx;
+  border: 2rpx solid transparent;
+}
+
+.service-active {
+  border-color: #7c3aed;
+}
+
+.service-head,
+.application-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.service-title,
+.application-title {
+  color: #111827;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.service-desc,
+.application-comment {
+  margin-top: 12rpx;
+  line-height: 1.6;
+}
+
+.service-time,
+.application-meta {
+  margin-top: 12rpx;
+  color: #6b7280;
+  font-size: 24rpx;
+}
+
+.form-card {
+  border: 1rpx solid #ede9fe;
+}
+
+.profile-box {
+  margin-top: 20rpx;
+  border-radius: 18rpx;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #e5e7eb;
+  color: #374151;
+  font-size: 25rpx;
+}
+
+.profile-row:last-child {
+  border-bottom: 0;
+}
+
+.materials-title {
+  margin-top: 24rpx;
+  color: #111827;
+  font-weight: 700;
+}
+
+.materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin: 16rpx 0 24rpx;
+}
+
+.material {
+  padding: 10rpx 14rpx;
+  border-radius: 12rpx;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 22rpx;
+}
+
+.button-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.half-btn {
+  flex: 1;
+}
+
+.application {
+  margin-bottom: 18rpx;
+}
