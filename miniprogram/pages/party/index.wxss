@@ -1,0 +1,111 @@
+.party-hero {
+  background: linear-gradient(135deg, #991b1b, #dc2626);
+}
+
+.reminder {
+  margin-bottom: 16rpx;
+  border-left: 8rpx solid #dc2626;
+}
+
+.reminder-title {
+  margin-bottom: 8rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.timeline {
+  padding-left: 18rpx;
+}
+
+.node {
+  position: relative;
+  display: flex;
+  padding-bottom: 34rpx;
+}
+
+.node:last-child {
+  padding-bottom: 0;
+}
+
+.node-line {
+  position: absolute;
+  left: 14rpx;
+  top: 30rpx;
+  bottom: -4rpx;
+  width: 2rpx;
+  background: #dbe4f0;
+}
+
+.node:last-child .node-line {
+  display: none;
+}
+
+.node-marker {
+  position: relative;
+  z-index: 1;
+  width: 30rpx;
+  height: 30rpx;
+  margin-top: 8rpx;
+  margin-right: 24rpx;
+  border: 6rpx solid #dbe4f0;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.node-done .node-marker {
+  border-color: #047857;
+  background: #10b981;
+}
+
+.node-current .node-marker {
+  border-color: #fed7aa;
+  background: #ea580c;
+}
+
+.node-body {
+  flex: 1;
+}
+
+.node-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.node-title {
+  flex: 1;
+  color: #111827;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.node-time,
+.node-desc {
+  margin-top: 10rpx;
+  color: #6b7280;
+  font-size: 25rpx;
+  line-height: 1.55;
+}
+
+.materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.material {
+  padding: 10rpx 14rpx;
+  border-radius: 12rpx;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 22rpx;
+}
+
+.current-desc {
+  margin: 18rpx 0 24rpx;
+  color: #4b5563;
+  line-height: 1.7;
+}

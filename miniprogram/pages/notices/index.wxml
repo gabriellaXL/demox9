@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="hero notice-hero">
+    <view class="hero-kicker">精准推送 · 站内消息</view>
+    <view class="hero-title">通知公告</view>
+    <view class="hero-desc">当前有 {{unreadCount}} 条未读通知，已按年级、专业和学生画像标签筛选。</view>
+  </view>
+
+  <scroll-view class="tabs" scroll-x="true" enable-flex="true">
+    <view wx:for="{{tabs}}" wx:key="title" class="tab {{item.activeClass}}" bindtap="switchTab" data-tab="{{item.title}}">{{item.title}}</view>
+  </scroll-view>
+
+  <view class="section">
+    <view wx:if="{{filteredNotices.length}}">
+      <view wx:for="{{filteredNotices}}" wx:key="id" class="notice-card card card-pad" bindtap="showNotice" data-id="{{item.id}}">
+        <view class="notice-head">
+          <view>
+            <text class="tag">{{item.tag}}</text>
+            <text wx:if="{{item.unread}}" class="unread-dot">未读</text>
+          </view>
+          <text class="subtle">{{item.publishTime}}</text>
+        </view>
+        <view class="notice-title">{{item.title}}</view>
+        <view class="notice-meta">{{item.source}} · 面向 {{item.target}}</view>
+        <view class="muted notice-preview">{{item.content}}</view>
+      </view>
+    </view>
+    <view wx:else class="card empty">暂无该分类通知</view>
+  </view>
+
+  <view wx:if="{{selectedNotice}}" class="section card card-pad detail-card">
+    <view class="section-title">通知详情</view>
+    <view class="detail-title">{{selectedNotice.title}}</view>
+    <view class="detail-meta">{{selectedNotice.source}} · {{selectedNotice.publishTime}}</view>
+    <view class="detail-content">{{selectedNotice.content}}</view>
+    <button class="primary-btn" bindtap="markRead">标记已读</button>
+  </view>
+</view>

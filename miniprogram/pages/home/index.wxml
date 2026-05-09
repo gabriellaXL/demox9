@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="hero">
+    <view class="hero-kicker">中国人民大学信息学院</view>
+    <view class="hero-title">你好，{{student.name}}</view>
+    <view class="hero-desc">{{student.grade}} · {{student.major}} · {{student.politicalStatus}}</view>
+  </view>
+
+  <view class="summary-grid">
+    <view class="summary-card card">
+      <view class="summary-value">{{reminders.length}}</view>
+      <view class="summary-label">待办提醒</view>
+    </view>
+    <view class="summary-card card">
+      <view class="summary-value">{{progressPercent}}%</view>
+      <view class="summary-label">学分进度</view>
+    </view>
+    <view class="summary-card card">
+      <view class="summary-value">{{applications.length}}</view>
+      <view class="summary-label">申请记录</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">常用功能</view>
+      <view class="section-more">2 次点击内可达</view>
+    </view>
+    <view class="action-grid">
+      <view wx:for="{{quickActions}}" wx:key="title" class="action-card card action-{{item.color}}" bindtap="navigate" data-url="{{item.url}}">
+        <view class="action-title">{{item.title}}</view>
+        <view class="action-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">待办提醒</view>
+      <view class="section-more" bindtap="switchTab" data-url="/pages/party/index">查看流程</view>
+    </view>
+    <view class="card card-pad">
+      <view wx:for="{{reminders}}" wx:key="id" class="todo-row">
+        <view class="todo-dot {{item.dotClass}}"></view>
+        <view class="todo-main">
+          <view class="todo-title">{{item.title}}</view>
+          <view class="subtle">{{item.due}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-title">最新通知</view>
+      <view class="section-more" bindtap="switchTab" data-url="/pages/notices/index">全部</view>
+    </view>
+    <view wx:for="{{notices}}" wx:key="id" class="notice-card card card-pad">
+      <view class="notice-top">
+        <text class="tag">{{item.tag}}</text>
+        <text class="subtle">{{item.publishTime}}</text>
+      </view>
+      <view class="notice-title">{{item.title}}</view>
+      <view class="muted notice-content">{{item.content}}</view>
+    </view>
+  </view>
+</view>

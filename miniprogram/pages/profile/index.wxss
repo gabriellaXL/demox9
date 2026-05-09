@@ -1,0 +1,49 @@
+.profile-hero {
+  background: linear-gradient(135deg, #1e3a8a, #0f172a);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 20rpx;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.profile-action {
+  text-align: center;
+}
+
+.profile-number {
+  margin-bottom: 8rpx;
+  color: #123c7c;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.profile-row,
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #edf1f7;
+  color: #374151;
+}
+
+.profile-row:last-child,
+.setting-row:last-child {
+  border-bottom: 0;
+}
+
+.setting-arrow {
+  color: #9ca3af;
+  font-size: 34rpx;
+}

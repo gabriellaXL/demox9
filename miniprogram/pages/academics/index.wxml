@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="hero academic-hero">
+    <view class="hero-kicker">培养方案 · 成绩分析 · 选课建议</view>
+    <view class="hero-title">学业分析</view>
+    <view class="hero-desc">当前为初版模拟分析，展示学分完成度、风险模块和后续选课建议。</view>
+  </view>
+
+  <view class="section card card-pad progress-card">
+    <view class="section-title">总体完成情况</view>
+    <view class="progress-main">
+      <view class="progress-percent">{{percent}}%</view>
+      <view class="muted">已获 {{academics.earnedCredits}} / {{academics.totalCredits}} 学分</view>
+    </view>
+    <view class="progress-track">
+      <view class="progress-bar" style="width: {{percent}}%;"></view>
+    </view>
+    <button class="ghost-btn" bindtap="uploadTranscript">上传成绩单分析</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">模块对照</view>
+    <view wx:for="{{academics.modules}}" wx:key="name" class="module-card card card-pad">
+      <view class="module-head">
+        <view class="module-title">{{item.name}}</view>
+        <text class="tag {{item.tagClass}}">{{item.earned}}/{{item.required}} 学分</text>
+      </view>
+      <view class="module-track">
+        <view class="module-bar module-{{item.status}}" style="width: {{item.percent}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section card card-pad">
+    <view class="section-title">选课建议</view>
+    <view wx:for="{{academics.suggestions}}" wx:key="*this" class="suggestion">
+      <view class="suggestion-dot"></view>
+      <view class="suggestion-text">{{item}}</view>
+    </view>
+  </view>
+</view>

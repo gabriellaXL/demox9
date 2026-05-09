@@ -1,0 +1,81 @@
+.notice-hero {
+  background: linear-gradient(135deg, #14532d, #059669);
+}
+
+.tabs {
+  display: flex;
+  width: 100%;
+  margin-top: 24rpx;
+  white-space: nowrap;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 118rpx;
+  height: 64rpx;
+  margin-right: 14rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 25rpx;
+}
+
+.tab-active {
+  background: #123c7c;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.notice-card {
+  margin-bottom: 18rpx;
+}
+
+.notice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.unread-dot {
+  margin-left: 12rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 20rpx;
+}
+
+.notice-title,
+.detail-title {
+  margin-top: 18rpx;
+  color: #111827;
+  font-size: 31rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.notice-meta,
+.detail-meta {
+  margin-top: 10rpx;
+  color: #6b7280;
+  font-size: 24rpx;
+}
+
+.notice-preview {
+  margin-top: 12rpx;
+  line-height: 1.55;
+}
+
+.detail-card {
+  border: 1rpx solid #dbeafe;
+}
+
+.detail-content {
+  margin: 20rpx 0 28rpx;
+  color: #374151;
+  font-size: 27rpx;
+  line-height: 1.8;
+}

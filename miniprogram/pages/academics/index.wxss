@@ -1,0 +1,92 @@
+.academic-hero {
+  background: linear-gradient(135deg, #9a3412, #ea580c);
+}
+
+.progress-card {
+  text-align: center;
+}
+
+.progress-main {
+  margin: 24rpx 0;
+}
+
+.progress-percent {
+  color: #ea580c;
+  font-size: 64rpx;
+  font-weight: 800;
+}
+
+.progress-track,
+.module-track {
+  height: 18rpx;
+  border-radius: 999rpx;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.progress-bar,
+.module-bar {
+  height: 100%;
+  border-radius: 999rpx;
+  background: #ea580c;
+}
+
+.progress-track {
+  margin-bottom: 26rpx;
+}
+
+.module-card {
+  margin-top: 18rpx;
+}
+
+.module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  margin-bottom: 18rpx;
+}
+
+.module-title {
+  color: #111827;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.module-normal {
+  background: #2563eb;
+}
+
+.module-warning {
+  background: #f59e0b;
+}
+
+.module-danger {
+  background: #ef4444;
+}
+
+.suggestion {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #edf1f7;
+}
+
+.suggestion:last-child {
+  border-bottom: 0;
+}
+
+.suggestion-dot {
+  width: 14rpx;
+  height: 14rpx;
+  margin-top: 15rpx;
+  margin-right: 16rpx;
+  border-radius: 50%;
+  background: #ea580c;
+}
+
+.suggestion-text {
+  flex: 1;
+  color: #374151;
+  line-height: 1.65;
+}
